@@ -3,7 +3,6 @@ from asyncio import TaskGroup
 from dataclasses import dataclass
 from litellm import acompletion
 import re
-import pprint
 
 @dataclass(frozen=True)
 class Response:
@@ -110,35 +109,3 @@ class Maker:
         except* Maker.TerminateTaskGroup:
             pass
         return response
-
-        
-
-
-# prompt = '''
-# Morisette and Kael were asked to bring fruits. Morisette brought 5 apples and 1994134 oranges, while Kael brought twice the amount of apples and half the number of oranges than Morisette. How many fruits do they have in total?
-# '''
-
-prompt = '''
-Gene is sewing a quilt out of old souvenir t-shirts. He has one shirt from each vacation he has been on. Every shirt is its own quilt block. Each row is made of blocks from a different year of vacations. He goes on 7821771 vacations a year and has been vacationing since he was 23 years old. He is now 34. How many quilt blocks does he have in total?
-'''
-
-prompt = '''
-Answer the following question.   The following paragraphs each describe a set of three objects arranged in a fixed order. The statements are logically consistent within each paragraph. On a shelf, there are three books: a blue book, an orange book, and a red book. The blue book is the rightmost. The orange book is the leftmost. Options: (A) The blue book is the second from the left (B) The orange book is the second from the left (C) The red book is the second from the left  Then, provide the final answer in the format: "Answer: (A)".
-'''
-
-# prompt = '''
-# Imagine there is a building called Bronte tower whose height in feet is the same number as the dewey decimal classification for the Charlotte Bronte book that was published in 1847. Where would this building rank among tallest buildings in New York City, as of August 2024?
-# '''
-
-
-async def main():
-    m = Maker(
-        model="openrouter/gpt-oss-20b", 
-        prompt=prompt,
-        system_prompt="Answer concisely in the format of `Answer: (A)`",
-        validation_regex=r'Answer: \([A-Za-z0-9]\)'
-        )
-    response = await m.start()
-    print(response)
-
-asyncio.run(main())
